@@ -45,6 +45,28 @@ CREATE TABLE journal_entries (
     amount NUMERIC(12,2) NOT NULL
 );
 
+-- 6. Tabel Beban Operasional (Expenses)
+CREATE TABLE expenses (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    description TEXT NOT NULL,
+    amount NUMERIC(12,2) NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+-- 7. Tabel Kartu Stok / Mutasi Persediaan (SANGAT PENTING UNTUK SISTEM INVENTORY)
+CREATE TABLE inventory_ledger (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    material_id UUID REFERENCES raw_materials(id) ON DELETE CASCADE,
+    date TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    reference_type VARCHAR(50) NOT NULL, -- 'Pembelian' atau 'Pemakaian'
+    reference_id UUID, -- ID dari tabel pembelian/penjualan
+    qty_in NUMERIC(10,2) DEFAULT 0,
+    qty_out NUMERIC(10,2) DEFAULT 0,
+    balance_qty NUMERIC(10,2) NOT NULL,
+    unit_cost NUMERIC(12,2) NOT NULL,
+    total_value NUMERIC(12,2) NOT NULL
+);
+
 -- Insert Bahan Baku
 INSERT INTO raw_materials (code, name, unit, stock_qty, unit_cost) VALUES
 ('MAT-01', 'Biji Kopi Arabika', 'gram', 2000, 250),

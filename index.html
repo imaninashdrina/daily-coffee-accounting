@@ -26,7 +26,7 @@
             <nav class="nav-menu">
                 <a href="index.html" class="nav-item active"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
                 <a href="pembelian.html" class="nav-item"><i class="fa-solid fa-cart-flatbed"></i> Penerimaan Material</a>
-                <a href="penjualan.html" class="nav-item"><i class="fa-solid fa-cash-register"></i> Transaksi Penjualan</a>
+                <a href="penjualan.html" class="nav-item"><i class="fa-solid fa-cash-register"></i> Pemakaian Bahan Baku</a>
                 <a href="persediaan.html" class="nav-item"><i class="fa-solid fa-boxes-stacked"></i> Kartu Persediaan</a>
                 <a href="jurnal.html" class="nav-item"><i class="fa-solid fa-book-journal-whills"></i> Jurnal Umum</a>
             </nav>
@@ -63,22 +63,22 @@
                     <div class="metric-card">
                         <div class="icon bg-green"><i class="fa-solid fa-vault"></i></div>
                         <div class="info">
-                            <span>Nilai Persediaan (Aset)</span>
+                            <span>Total Nilai Persediaan</span>
                             <h3 id="stat-total-asset">Rp 0</h3>
                         </div>
                     </div>
                     <div class="metric-card">
-                        <div class="icon bg-blue"><i class="fa-solid fa-money-bill-trend-up"></i></div>
+                        <div class="icon bg-blue"><i class="fa-solid fa-cart-flatbed"></i></div>
                         <div class="info">
-                            <span>Total Omzet Penjualan</span>
-                            <h3 id="stat-total-sales">Rp 0</h3>
+                            <span>Total Pembelian Bahan</span>
+                            <h3 id="stat-total-purchases">Rp 0</h3>
                         </div>
                     </div>
                     <div class="metric-card">
-                        <div class="icon bg-orange"><i class="fa-solid fa-scale-balanced"></i></div>
+                        <div class="icon bg-orange"><i class="fa-solid fa-fire-burner"></i></div>
                         <div class="info">
-                            <span>Laba Kotor Kedai</span>
-                            <h3 id="stat-gross-profit">Rp 0</h3>
+                            <span>Total Pemakaian (HPP)</span>
+                            <h3 id="stat-total-hpp">Rp 0</h3>
                         </div>
                     </div>
                 </div>
@@ -124,14 +124,16 @@
 
                 <!-- Card Riwayat Penjualan Terakhir -->
                 <div class="card mt-20">
-                    <h2><i class="fa-solid fa-clock-rotate-left" style="color: #2980b9;"></i> Penjualan Terakhir</h2>
+                    <h2><i class="fa-solid fa-clock-rotate-left" style="color: #2980b9;"></i> Mutasi Persediaan Terakhir</h2>
                     <div class="table-responsive">
-                        <table id="recent-sales-table">
+                        <table id="recent-mutations-table">
                             <thead>
                                 <tr>
                                     <th>Waktu</th>
-                                    <th>Menu Terjual</th>
-                                    <th>Total (Rp)</th>
+                                    <th>Bahan Baku</th>
+                                    <th>Masuk</th>
+                                    <th>Keluar</th>
+                                    <th>Sisa Stok</th>
                                 </tr>
                             </thead>
                             <tbody></tbody>
