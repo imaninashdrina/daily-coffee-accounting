@@ -134,20 +134,33 @@ async function loadStockTable() {
 // 7. Load Jurnal Umum
 async function loadJournalTable() {
     if (!journalTableBody) return;
+    // Mengambil data dari tabel journal_entries
     const { data: journals } = await supabaseClient.from('journal_entries').select('*').order('entry_date', { ascending: false });
     
     if (journals && journals.length > 0) {
-        journalTableBody.innerHTML = journals.map(j => `
-            <tr>
-                <td>${new Date(j.entry_date).toLocaleString('id-ID')}</td>
-                <td>${j.description}</td>
-                <td><strong>${j.account_debit}</strong></td>
-                <td><strong>${j.account_credit}</strong></td>
-                <td>Rp${Number(j.amount).toLocaleString('id-ID')}</td>
-            </tr>
-        `).join('');
+        journalTableBody.innerHTML = journals.map(j => {
+            const tgl = new Date(j.entry_date).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+            
+            // Format standar akuntansi: Debit di atas, Kredit menjorok ke bawah
+            return `
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="vertical-align: top; padding-top: 10px;">${tgl}</td>
+                    <td style="padding-top: 10px;">
+                        <div>${j.description}</div>
+                        <div style="margin-top: 5px;"><strong>${j.account_debit}</strong></div>
+                        <div style="padding-left: 30px; color: #555;">${j.account_credit}</div>
+                    </td>
+                    <td style="text-align: right; vertical-align: top; padding-top: 10px;">
+                        Rp ${Number(j.amount).toLocaleString('id-ID')}
+                    </td>
+                    <td style="text-align: right; vertical-align: top; padding-top: 10px;">
+                        Rp ${Number(j.amount).toLocaleString('id-ID')}
+                    </td>
+                </tr>
+            `;
+        }).join('');
     } else {
-        journalTableBody.innerHTML = `<tr><td colspan="5" style="text-align:center;">Belum ada jurnal</td></tr>`;
+        journalTableBody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Belum ada jurnal</td></tr>`;
     }
 }
 
