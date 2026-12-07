@@ -402,3 +402,20 @@ table tbody tr:hover {
         grid-template-columns: 1fr;
     }
 }
+
+/* Styling Khusus Tabel Jurnal Akuntansi */
+#journal-table td {
+    border: none; /* Menghilangkan garis vertikal antar kolom */
+    border-bottom: 1px solid #f0f0f0;
+    padding: 12px 10px;
+}
+
+#journal-table th {
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 10px;
+}
+
+/* Memberikan efek garis ganda di akhir transaksi (opsional) */
+#journal-table tr {
+    transition: background-color 0.2s;
+}
